@@ -1,0 +1,12 @@
+{
+  "name": "Irving Robles",
+  "tagline": "Diseñador UX/UI. Aquí va la frase que te define — la escribimos juntos.",
+  "bio": "Diseñador UX/UI en Cancún y Community Advocate de Friends of Figma. Esta bio es provisional: la reemplazamos cuando me compartas la tuya.",
+  "location": "Cancún, México",
+  "email": "hola@ejemplo.com",
+  "links": [
+    { "label": "X", "url": "https://x.com/irv_robles" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/irvingrobles/" },
+    { "label": "GitHub", "url": "https://github.com/Irvro" }
+  ]
+}
