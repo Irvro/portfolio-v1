@@ -1,0 +1,10 @@
+// Configuración de Cloudflare Workers.
+// El sitio es 100% estático: Cloudflare solo sirve lo que genera `npm run build` en /dist.
+{
+  "name": "portfolio-v1",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
