@@ -10,8 +10,9 @@
   --line: #e4e4de;
   --accent: #3d5afe;
 
-  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: ui-serif, Georgia, 'Times New Roman', serif;
+  /* Tipografías: Fraunces para títulos, Gabarito para texto. */
+  --font-body: 'Gabarito Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
   --max: 46rem;
   --space: clamp(1rem, 4vw, 2rem);
