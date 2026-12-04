@@ -1,0 +1,107 @@
+# Configuración de Pages CMS (https://app.pagescms.org)
+# Define qué puedes editar desde el panel visual, sin tocar código.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    view:
+      primary: title
+      fields: [title, date, draft]
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción corta
+        description: Aparece en la lista del blog y al compartir el link.
+        type: text
+      - name: date
+        label: Fecha
+        type: date
+        required: true
+      - name: cover
+        label: Imagen de portada
+        type: image
+      - name: draft
+        label: Borrador (no se publica)
+        type: boolean
+        default: false
+      - name: body
+        label: Contenido
+        type: rich-text
+
+  - name: proyectos
+    label: Proyectos
+    type: collection
+    path: src/content/proyectos
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, year, order]
+    fields:
+      - name: title
+        label: Nombre del proyecto
+        type: string
+        required: true
+      - name: summary
+        label: Resumen (una línea)
+        type: text
+        required: true
+      - name: year
+        label: Año
+        type: number
+      - name: role
+        label: Tu rol
+        type: string
+      - name: link
+        label: Link (opcional)
+        type: string
+      - name: cover
+        label: Imagen
+        type: image
+      - name: order
+        label: Orden (1 aparece primero)
+        type: number
+        default: 1
+      - name: body
+        label: Caso de estudio
+        type: rich-text
+
+  - name: perfil
+    label: Perfil
+    type: file
+    path: src/data/perfil.json
+    fields:
+      - name: name
+        label: Nombre
+        type: string
+      - name: tagline
+        label: Frase principal
+        type: text
+      - name: bio
+        label: Bio
+        type: text
+      - name: location
+        label: Ubicación
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Nombre
+            type: string
+          - name: url
+            label: URL
+            type: string

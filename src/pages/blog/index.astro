@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const fecha = (d: Date) =>
+  d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="Blog" description="Notas, ideas y procesos sobre diseño.">
+  <section class="hero">
+    <h1>Blog</h1>
+  </section>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <div>
+          <a href={`/blog/${post.id}`}>{post.data.title}</a>
+          {post.data.description && <p>{post.data.description}</p>}
+        </div>
+        <time datetime={post.data.date.toISOString()}>{fecha(post.data.date)}</time>
+      </li>
+    ))}
+  </ul>
+</Base>
