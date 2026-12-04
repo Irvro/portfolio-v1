@@ -50,6 +50,20 @@ const fecha = (d: Date) =>
     </ul>
   </section>
 
+  {perfil.charlas?.length > 0 && (
+    <section id="charlas" class="section">
+      <h2>Charlas</h2>
+      <ul class="post-list">
+        {perfil.charlas.map((c) => (
+          <li>
+            <a href={c.url} target="_blank" rel="noopener">{c.title}</a>
+            <span class="meta">{c.event}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section id="contacto" class="section">
     <h2>Contacto</h2>
     <p class="lead"><a href={`mailto:${perfil.email}`}>{perfil.email}</a></p>

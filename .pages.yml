@@ -105,3 +105,17 @@ content:
           - name: url
             label: URL
             type: string
+      - name: charlas
+        label: Charlas
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Título
+            type: string
+          - name: event
+            label: Evento
+            type: string
+          - name: url
+            label: Link
+            type: string
