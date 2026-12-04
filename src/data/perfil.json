@@ -1,12 +1,18 @@
 {
   "name": "Irving Robles",
-  "tagline": "Diseñador UX/UI. Aquí va la frase que te define — la escribimos juntos.",
-  "bio": "Diseñador UX/UI en Cancún y Community Advocate de Friends of Figma. Esta bio es provisional: la reemplazamos cuando me compartas la tuya.",
-  "location": "Cancún, México",
-  "email": "hola@ejemplo.com",
+  "tagline": "Primero pregunto hasta que todo tenga sentido. Luego diseño.",
+  "bio": "Product Designer en PriceTravel. Últimamente me muevo entre sistemas de diseño, research y análisis de datos.",
+  "location": "Ciudad de México",
+  "email": "irv.robles@gmail.com",
   "links": [
-    { "label": "X", "url": "https://x.com/irv_robles" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/irvingrobles/" },
-    { "label": "GitHub", "url": "https://github.com/Irvro" }
+    { "label": "X", "url": "https://x.com/irv_robles" },
+    { "label": "GitHub", "url": "https://github.com/Irvro" },
+    { "label": "CodePen", "url": "https://codepen.io/irvro" }
+  ],
+  "charlas": [
+    { "title": "Breaking Down Atomic Design", "event": "Friends of Figma", "url": "https://www.youtube.com/live/aDJ1yeZPW3s?t=974" },
+    { "title": "Figma 101: interacciones y prototipado", "event": "Friends of Figma", "url": "https://www.youtube.com/live/AakPXQfsFrk?t=555" },
+    { "title": "Retos en comunidades", "event": "Friends of Figma", "url": "https://www.youtube.com/live/Bl-jmPeO0A8?t=159" }
   ]
 }
