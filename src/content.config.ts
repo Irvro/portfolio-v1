@@ -25,6 +25,30 @@ const proyectos = defineCollection({
     link: z.string().optional(),
     cover: z.string().optional(),
     order: z.coerce.number().default(0),
+    // Datos para la página de caso de estudio
+    intro: z.string().optional(),
+    client: z.string().optional(),
+    disciplines: z.string().optional(),
+    // Previsualizador: pestañas (p. ej. Antes / Ahora) con estados de la UI
+    preview: z
+      .object({
+        caption: z.string().optional(),
+        tabs: z.array(
+          z.object({
+            label: z.string(),
+            states: z.array(
+              z.object({
+                label: z.string(),
+                caption: z.string().optional(),
+                image: z.string().optional(),
+                device: z.enum(['mobile', 'desktop']).default('mobile'),
+              }),
+            ),
+          }),
+        ),
+      })
+      .optional(),
+    related: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
   }),
 });
 

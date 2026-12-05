@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import UIPreview from '../../components/UIPreview.astro';
+
+// Solo los proyectos con texto en el cuerpo tienen página propia.
+export async function getStaticPaths() {
+  const proyectos = await getCollection('proyectos', (p) => Boolean(p.body?.trim()));
+  return proyectos.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+
+const meta = [
+  { label: 'Empresa', value: d.client },
+  { label: 'Año', value: d.year },
+  { label: 'Disciplinas', value: d.disciplines },
+].filter((m) => m.value);
+---
+
+<Base title={d.title} description={d.summary} wide>
+  <article class="case">
+    <a href="/#proyectos" class="back">← Proyectos</a>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+
+    {meta.length > 0 && (
+      <dl class="case-meta">
+        {meta.map((m) => (
+          <div>
+            <dt>{m.label}</dt>
+            <dd>{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {d.intro && <p class="intro">{d.intro}</p>}
+
+    {d.preview && <UIPreview caption={d.preview.caption} tabs={d.preview.tabs} />}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {d.related && d.related.length > 0 && (
+      <section class="related">
+        <h2>Relacionado</h2>
+        <ul>
+          {d.related.map((r) => (
+            <li><a href={r.url} target="_blank" rel="noopener">{r.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .case { padding-top: 3rem; }
+  .back { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+  .case h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 1.5rem 0 1rem; }
+  .case .lead { max-width: 46rem; }
+  .intro { font-size: 1.125rem; line-height: 1.7; max-width: 46rem; margin: 2.5rem 0 0; }
+  .case .prose { max-width: 46rem; }
+  .case-meta { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .case-meta dt { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .case-meta dd { margin: 0.25rem 0 0; }
+  .related { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .related h2 { font-size: 1.25rem; }
+  .related ul { padding-left: 1.1rem; }
+</style>

@@ -17,7 +17,7 @@ const fecha = (d: Date) =>
 
 <Base>
   <section class="hero">
-    <p class="eyebrow">{perfil.location}</p>
+    <p class="eyebrow">{perfil.role} · {perfil.location}</p>
     <h1>{perfil.tagline}</h1>
     <p class="lead">{perfil.bio}</p>
   </section>
@@ -28,7 +28,13 @@ const fecha = (d: Date) =>
       {proyectos.map((p) => (
         <li class="card">
           <p class="meta">{[p.data.year, p.data.role].filter(Boolean).join(' · ')}</p>
-          <h3>{p.data.link ? <a href={p.data.link}>{p.data.title}</a> : p.data.title}</h3>
+          <h3>
+            {p.body?.trim()
+              ? <a href={`/proyectos/${p.id}`}>{p.data.title}</a>
+              : p.data.link
+                ? <a href={p.data.link} target="_blank" rel="noopener">{p.data.title} ↗</a>
+                : p.data.title}
+          </h3>
           <p>{p.data.summary}</p>
         </li>
       ))}
