@@ -7,9 +7,10 @@ import perfil from '../data/perfil.json';
 interface Props {
   title?: string;
   description?: string;
+  wide?: boolean;
 }
 
-const { title, description = perfil.tagline } = Astro.props;
+const { title, description = perfil.tagline, wide = false } = Astro.props;
 const pageTitle = title ? `${title} — ${perfil.name}` : perfil.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -29,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class:list={[{ "is-wide": wide }]}>
     <header class="site-header wrap">
       <a href="/" class="logo">{perfil.name}</a>
       <nav>

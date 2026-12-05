@@ -44,6 +44,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 a:hover { color: var(--accent); }
 
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--space); }
+.is-wide { --max: 56rem; }
 
 /* Header / footer */
 .site-header {
